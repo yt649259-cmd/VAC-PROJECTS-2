@@ -1,0 +1,736 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;700;800;900&display=swap');
+
+:root {
+  --color-netflix-red: #e50914;
+  --color-netflix-red-hover: #c11119;
+  --color-netflix-black: #141414;
+  --color-netflix-darkgray: #232323;
+  --color-netflix-lightgray: #737373;
+  
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  
+  --transition-normal: 0.25s cubic-bezier(0.9, 0, 0.51, 1);
+  --transition-fast: 0.15s ease;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-netflix-black);
+  color: #ffffff;
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Netflix Layout Wrapper */
+.netflix-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Header Navbar */
+.netflix-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3.5rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.netflix-logo {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: var(--color-netflix-red);
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.netflix-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Hero Section with Netflix Collage Simulation */
+.netflix-hero {
+  position: relative;
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 2rem 4rem 2rem;
+  text-align: center;
+  background-image: 
+    linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.9) 100%),
+    url('https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=1470&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  border-bottom: 8px solid var(--color-netflix-darkgray);
+}
+
+.hero-content {
+  max-width: 800px;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.hero-cta-desc {
+  font-size: 1.25rem;
+  color: #fff;
+  margin-bottom: 1.25rem;
+}
+
+/* Landing CTA Email Form */
+.cta-email-form {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-input-group {
+  position: relative;
+  flex-grow: 1;
+  text-align: left;
+}
+
+/* Floating Label System */
+.floating-label-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.floating-input {
+  width: 100%;
+  padding: 1.5rem 1rem 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.floating-input:focus {
+  border-color: #ffffff;
+  border-width: 2px;
+}
+
+.floating-input.input-error {
+  border-color: var(--color-netflix-red);
+}
+
+.floating-label-wrap label {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-netflix-lightgray);
+  font-size: 1rem;
+  transition: all 0.15s ease;
+  pointer-events: none;
+}
+
+/* When input is focused or has content, move label up and shrink */
+.floating-input:focus ~ label,
+.floating-input:not(:placeholder-shown) ~ label {
+  top: 0.6rem;
+  transform: translateY(0);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.input-error-msg {
+  color: var(--color-netflix-red);
+  font-size: 0.8rem;
+  text-align: left;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+/* Button UI */
+.netflix-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-netflix-red);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.netflix-btn:hover {
+  background-color: var(--color-netflix-red-hover);
+}
+
+.netflix-btn-lg {
+  padding: 1.1rem 2.25rem;
+  font-size: 1.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.netflix-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.netflix-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* FAQ Accordion Section */
+.faq-section {
+  padding: 4.5rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  border-bottom: 8px solid var(--color-netflix-darkgray);
+}
+
+.faq-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.faq-item {
+  background-color: var(--color-netflix-darkgray);
+  border-bottom: 1px solid #111;
+}
+
+.faq-question-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  background: transparent;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.faq-question-btn:hover {
+  background-color: #333333;
+}
+
+.faq-question-btn svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.25s ease;
+}
+
+.faq-question-btn.open svg {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0.5, 0, 0.1, 1);
+  background-color: var(--color-netflix-darkgray);
+}
+
+.faq-answer.open {
+  max-height: 600px;
+}
+
+.faq-answer-inner {
+  padding: 1.5rem;
+  border-top: 1px solid #111;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: #fff;
+}
+
+/* Footer style */
+.netflix-footer {
+  padding: 4.5rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  color: var(--color-netflix-lightgray);
+}
+
+.footer-top {
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  list-style: none;
+  margin-bottom: 2.5rem;
+}
+
+.footer-link-item a {
+  color: var(--color-netflix-lightgray);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.footer-link-item a:hover {
+  text-decoration: underline;
+}
+
+.footer-brand {
+  font-size: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Multi-step Signup Flow Screens Layout */
+.signup-card-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  padding: 8rem 2rem 4rem 2rem;
+  max-width: 950px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.signup-card {
+  max-width: 440px;
+  width: 100%;
+  text-align: left;
+}
+
+.step-indicator {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.signup-title {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+
+.signup-desc {
+  font-size: 1.05rem;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Step 2 - Plans Selector Styles */
+.plans-wrapper {
+  width: 100%;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.plan-card {
+  background-color: var(--color-netflix-darkgray);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.plan-card:hover {
+  background-color: #2e2e2e;
+}
+
+.plan-card.selected {
+  border-color: var(--color-netflix-red);
+  background-color: rgba(229, 9, 20, 0.08);
+  box-shadow: 0 4px 20px rgba(229, 9, 20, 0.15);
+}
+
+.plan-badge {
+  background-color: var(--color-netflix-red);
+  color: #fff;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.plan-name {
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+  color: #fff;
+}
+
+.plan-resolution {
+  font-size: 0.85rem;
+  color: var(--color-netflix-lightgray);
+  margin-bottom: 1.25rem;
+}
+
+.plan-price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.plan-details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.plan-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #e5e5e5;
+}
+
+.plan-detail-item svg {
+  color: var(--color-netflix-red);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Payment Layout */
+.card-logos {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.card-logo {
+  height: 24px;
+  opacity: 0.8;
+}
+
+.payment-expiry-cvv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Member Space - Dashboard Styles */
+.member-dashboard {
+  padding: 6rem 3.5rem 4rem 3.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.dashboard-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.1), rgba(0,0,0,0.8));
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dash-user-badge {
+  display: inline-block;
+  background-color: var(--color-netflix-red);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.5rem;
+}
+
+/* Row Carousel Simulation */
+.movie-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.movie-row-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.movie-cards-container {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 0.5rem 0 1.5rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-netflix-red) rgba(0,0,0,0.2);
+}
+
+.movie-card-item {
+  width: 240px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--color-netflix-darkgray);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: transform var(--transition-fast);
+  position: relative;
+}
+
+.movie-card-item:hover {
+  transform: scale(1.05);
+  z-index: 5;
+}
+
+.movie-card-poster {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background-color: #333;
+}
+
+.movie-card-info {
+  padding: 0.85rem;
+}
+
+.movie-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card-meta {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-netflix-lightgray);
+}
+
+.match-score {
+  color: #46d369;
+  font-weight: 700;
+}
+
+/* Admin Dashboard Drawer / Panel */
+.admin-trigger-btn {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 999;
+  background-color: var(--color-netflix-darkgray);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  transition: background-color var(--transition-fast);
+}
+
+.admin-trigger-btn:hover {
+  background-color: #333;
+}
+
+.admin-panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-drawer {
+  width: 600px;
+  background-color: #181818;
+  height: 100%;
+  border-left: 1px solid var(--color-netflix-darkgray);
+  padding: 3rem 2rem;
+  overflow-y: auto;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  animation: slideDrawer 0.3s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes slideDrawer {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 1rem;
+}
+
+/* User Reg List styles */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--color-netflix-lightgray);
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.admin-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 0.9rem;
+}
+
+.admin-table tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .netflix-header {
+    padding: 1rem 1.5rem;
+  }
+  .hero-title {
+    font-size: 2.25rem;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+  }
+  .cta-email-form {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+  }
+  .netflix-btn-lg {
+    font-size: 1.15rem;
+    padding: 0.85rem;
+  }
+  .faq-title {
+    font-size: 1.85rem;
+  }
+  .faq-question-btn {
+    font-size: 1.1rem;
+    padding: 1.1rem;
+  }
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .plans-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .member-dashboard {
+    padding: 6rem 1.5rem 2rem 1.5rem;
+  }
+  .dashboard-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .admin-drawer {
+    width: 100%;
+  }
+}

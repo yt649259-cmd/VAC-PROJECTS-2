@@ -1,0 +1,831 @@
+/* Coachella 2026 Theme Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --coachella-purple: #1e1026;
+  --coachella-violet: #3b1b4d;
+  --coachella-magenta: #ec407a;
+  --coachella-orange: #ff7043;
+  --coachella-gold: #fdd835;
+  --coachella-teal: #26c6da;
+  --coachella-glass: rgba(30, 16, 38, 0.45);
+  --coachella-glass-border: rgba(236, 64, 122, 0.25);
+  
+  --font-heading: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  
+  --coachella-gradient: linear-gradient(135deg, var(--coachella-purple) 0%, var(--coachella-violet) 40%, #7c2d58 75%, var(--coachella-orange) 100%);
+  --sunset-gradient: linear-gradient(45deg, var(--coachella-magenta), var(--coachella-orange), var(--coachella-gold));
+  --neon-glow: 0 0 15px rgba(236, 64, 122, 0.6);
+  --gold-glow: 0 0 15px rgba(253, 216, 53, 0.5);
+  --teal-glow: 0 0 15px rgba(38, 198, 218, 0.5);
+}
+
+.coachella-app {
+  background: var(--coachella-gradient);
+  min-height: 100vh;
+  color: #f5f5fa;
+  font-family: 'Outfit', sans-serif;
+  padding: 2rem 1.5rem 6rem 1.5rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background Palm silhouettes decoration */
+.coachella-app::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 350px;
+  background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: color-dodge;
+}
+
+.coachella-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header branding */
+.coachella-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  padding-top: 1rem;
+}
+
+.coachella-logo-wrap {
+  display: inline-block;
+  position: relative;
+}
+
+.coachella-logo {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--sunset-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 0 30px rgba(255, 112, 67, 0.2);
+  filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.3));
+}
+
+.coachella-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--coachella-gold);
+  letter-spacing: 1px;
+}
+
+.coachella-tagline {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--coachella-teal);
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* Main Grid Layout */
+.coachella-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .coachella-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Glassmorphic Panel */
+.coachella-card {
+  background: var(--coachella-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--coachella-glass-border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.coachella-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--sunset-gradient);
+}
+
+.coachella-card-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1.8rem;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coachella-card-title span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--coachella-teal);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  color: #e2d9eb;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: rgba(30, 16, 38, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--coachella-magenta);
+  box-shadow: 0 0 10px rgba(236, 64, 122, 0.25), inset 0 0 5px rgba(0, 0, 0, 0.5);
+  background: rgba(30, 16, 38, 0.8);
+}
+
+.form-input.input-error {
+  border-color: #ef5350;
+  box-shadow: 0 0 10px rgba(239, 83, 80, 0.25);
+}
+
+.form-input-error-msg {
+  color: #ef5350;
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+  font-weight: 500;
+  display: block;
+}
+
+/* Ticket Grid Selection */
+.ticket-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .ticket-tiers {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ticket-tier-option {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(30, 16, 38, 0.5);
+  transition: all 0.25s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.ticket-tier-option:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.ticket-tier-option.selected {
+  border-color: var(--coachella-magenta);
+  background: rgba(236, 64, 122, 0.08);
+  box-shadow: var(--neon-glow);
+}
+
+.ticket-tier-option.selected::after {
+  content: "★";
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  color: var(--coachella-gold);
+  font-size: 0.8rem;
+}
+
+.tier-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.tier-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--coachella-gold);
+  margin-bottom: 0.4rem;
+}
+
+.tier-desc {
+  font-size: 0.72rem;
+  color: #b0a3c2;
+  line-height: 1.3;
+}
+
+/* Add-ons List */
+.addons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.addon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.2rem;
+  background: rgba(30, 16, 38, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.addon-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.addon-row.active {
+  border-color: var(--coachella-teal);
+  background: rgba(38, 198, 218, 0.05);
+}
+
+.addon-label-section {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.addon-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.addon-row.active .addon-checkbox {
+  background-color: var(--coachella-teal);
+  border-color: var(--coachella-teal);
+}
+
+.addon-checkbox::after {
+  content: "✓";
+  color: var(--coachella-purple);
+  font-size: 0.65rem;
+  font-weight: 900;
+  display: none;
+}
+
+.addon-row.active .addon-checkbox::after {
+  display: block;
+}
+
+.addon-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.addon-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.addon-desc {
+  font-size: 0.72rem;
+  color: #b0a3c2;
+}
+
+.addon-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--coachella-gold);
+}
+
+/* Order Summary */
+.order-summary {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: #ccc;
+}
+
+.summary-row.total {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.summary-row.total span:last-child {
+  color: var(--coachella-gold);
+}
+
+/* Action Buttons */
+.coachella-btn {
+  width: 100%;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.coachella-btn-primary {
+  background: var(--sunset-gradient);
+  color: #fff;
+  box-shadow: var(--neon-glow);
+}
+
+.coachella-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(236, 64, 122, 0.5);
+  filter: brightness(1.1);
+}
+
+.coachella-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.coachella-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.coachella-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Digital Wristband / Pass Styling */
+.ticket-preview-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 2rem;
+}
+
+.ticket-status-heading {
+  font-size: 0.95rem;
+  color: var(--coachella-teal);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Physical Wristband Styling */
+.wristband-canvas {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(30, 16, 38, 0.8);
+  border: 1px solid var(--coachella-glass-border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.wristband-canvas::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(236, 64, 122, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.wristband-band {
+  height: 48px;
+  background: repeating-linear-gradient(45deg, #1d1b26, #1d1b26 10px, #ec407a 10px, #ec407a 20px, #ff7043 20px, #ff7043 30px);
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.1);
+  overflow: hidden;
+}
+
+.wristband-band-vip {
+  background: repeating-linear-gradient(45deg, #1d1b26, #1d1b26 10px, var(--coachella-gold) 10px, var(--coachella-gold) 20px, var(--coachella-purple) 20px, var(--coachella-purple) 30px);
+}
+
+.wristband-band-safari {
+  background: repeating-linear-gradient(45deg, #1d1b26, #1d1b26 10px, var(--coachella-teal) 10px, var(--coachella-teal) 20px, var(--coachella-gold) 20px, var(--coachella-gold) 30px);
+}
+
+.wristband-band-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.7;
+}
+
+.wristband-text-overlay {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Fastener lock representation on wristband */
+.wristband-lock {
+  position: absolute;
+  left: 15%;
+  width: 24px;
+  height: 58px;
+  background: #111;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+  border: 2px solid #333;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wristband-lock::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #222;
+  border: 1px solid #444;
+}
+
+/* Main RFID tag chip */
+.wristband-chip {
+  background: rgba(20, 20, 20, 0.95);
+  border: 2px solid var(--coachella-magenta);
+  border-radius: 12px;
+  padding: 1.25rem;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.wristband-chip-vip {
+  border-color: var(--coachella-gold);
+  box-shadow: var(--gold-glow);
+}
+
+.wristband-chip-safari {
+  border-color: var(--coachella-teal);
+  box-shadow: var(--teal-glow);
+}
+
+.chip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.chip-logo {
+  font-size: 1.1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: var(--sunset-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chip-tier-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  color: #000;
+  background: var(--coachella-magenta);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.chip-tier-badge.vip {
+  background: var(--coachella-gold);
+}
+
+.chip-tier-badge.safari {
+  background: var(--coachella-teal);
+}
+
+.chip-details {
+  margin-bottom: 1rem;
+}
+
+.chip-owner {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.15rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip-email {
+  font-size: 0.72rem;
+  color: #b0a3c2;
+  margin-bottom: 0.5rem;
+}
+
+.chip-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 0.75rem;
+}
+
+.chip-id {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: #7b6d91;
+}
+
+.chip-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--coachella-gold);
+}
+
+.chip-addons {
+  font-size: 0.65rem;
+  color: var(--coachella-teal);
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.addon-badge {
+  background: rgba(38, 198, 218, 0.15);
+  border: 1px solid rgba(38, 198, 218, 0.3);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chip-qr-wrap {
+  width: 60px;
+  height: 60px;
+  background: #fff;
+  padding: 3px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Database back-panel viewer style */
+.attendee-list-card {
+  margin-top: 3rem;
+  grid-column: 1 / span 2;
+}
+
+@media (max-width: 1024px) {
+  .attendee-list-card {
+    grid-column: 1;
+  }
+}
+
+.search-bar-wrap {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  flex-grow: 1;
+}
+
+.attendee-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.attendee-table th {
+  padding: 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--coachella-teal);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+}
+
+.attendee-table td {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.9rem;
+}
+
+.attendee-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.badge-text-field {
+  font-weight: 700;
+}
+
+.badge-sub-field {
+  font-size: 0.75rem;
+  color: #b0a3c2;
+}
+
+.btn-small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.72rem;
+  border-radius: 6px;
+  border: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete {
+  background: rgba(239, 83, 80, 0.15);
+  color: #ef5350;
+  border: 1px solid rgba(239, 83, 80, 0.3);
+}
+
+.btn-delete:hover {
+  background: #ef5350;
+  color: #fff;
+}
+
+/* Toast styling */
+.coachella-toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #1e1026;
+  border: 1px solid var(--coachella-glass-border);
+  border-left: 5px solid var(--coachella-magenta);
+  padding: 1.25rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), var(--neon-glow);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideInUp 0.3s ease-out;
+}
+
+.toast-icon-wrap {
+  width: 28px;
+  height: 28px;
+  background: rgba(236, 64, 122, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--coachella-magenta);
+}
+
+.toast-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.toast-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.toast-message {
+  font-size: 0.75rem;
+  color: #b0a3c2;
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.wristband-glow-animate {
+  animation: slowPulse 4s infinite ease-in-out;
+}
+
+@keyframes slowPulse {
+  0%, 100% {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 10px rgba(236, 64, 122, 0.1);
+  }
+  50% {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 25px rgba(236, 64, 122, 0.35);
+  }
+}
